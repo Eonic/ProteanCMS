@@ -2425,8 +2425,15 @@ namespace Protean
                                         cPage = moPageXml.DocumentElement.GetAttribute("id");
                                     cPage = "?pgid=" + cPage;
                                 }
-                                myWeb.moResponse.Redirect(mcSiteURL + cPage, false);
-                                myWeb.moCtx.ApplicationInstance.CompleteRequest();
+
+                                if (string.IsNullOrEmpty(cPage))
+                                {
+                                    myWeb.msRedirectOnEnd = myWeb.mcOriginalURL.Split('?')[0];
+                                }
+                                else {
+                                    myWeb.msRedirectOnEnd = mcSiteURL + cPage;
+                                }
+
                                 break;
                             }
 

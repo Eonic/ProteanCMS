@@ -1297,9 +1297,9 @@
       <xsl:if test="Contents/Content[@name='ogurl']">
       <meta property="og:url" content="{Contents/Content[@name='ogurl']}"/>
     </xsl:if>-->
-    <xsl:if test="Contents/Content[@name='ogimage']">
+   <!-- <xsl:if test="Contents/Content[@name='ogimage']">
       <meta name="og:image" content="{Contents/Content[@name='ogimage']}"/>
-    </xsl:if>
+    </xsl:if>-->
     <xsl:if test="Contents/Content[@name='ogimagesecure']">
       <meta name="og:image:secure_url" content="{Contents/Content[@name='ogimagesecure']}"/>
     </xsl:if>
@@ -1459,13 +1459,13 @@
     <meta property="og:description" content="{$contentMetaDescription}"/>
 
     <xsl:choose>
-      <xsl:when test="Contents/Content[@type='MetaData' and @name='ogImage']">
-        <meta property="og:image">
-          <xsl:attribute name="content">
-            <xsl:value-of select="/Page/Contents/Content[@type='MetaData' and @name='ogImage']/node()"/>
-          </xsl:attribute>
-        </meta>
-      </xsl:when>
+    <xsl:when test="Contents/Content[@type='MetaData' and @name='ogimage']">
+			<meta property="og:image">
+				<xsl:attribute name="content">
+					<xsl:value-of select="/Page/Contents/Content[@type='MetaData' and @name='ogimage']/node()"/>
+				</xsl:attribute>
+			</meta>
+		</xsl:when>
       <xsl:when test="Contents/Content[@type='Image' and @position='Banner']">
         <meta property="og:image">
           <xsl:attribute name="content">
@@ -1477,6 +1477,7 @@
           </xsl:attribute>
         </meta>
       </xsl:when>
+
       <xsl:when test="Contents/Content[@type='MetaData' and @name='ogimage-fallback']">
         <meta property="og:image">
           <xsl:attribute name="content">

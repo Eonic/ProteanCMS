@@ -1242,6 +1242,7 @@
 
 		<script>
 			<xsl:text>
+
       $('#fileupload').fileupload({
       url: '/?ewCmd=</xsl:text><xsl:value-of select="$page/@ewCmd"/><xsl:text>&amp;ewCmd2=FileUpload&amp;storageRoot=</xsl:text><xsl:value-of select="parent::group/input[@bind='fld']/value/node()"/>',
 			dataType: 'json',

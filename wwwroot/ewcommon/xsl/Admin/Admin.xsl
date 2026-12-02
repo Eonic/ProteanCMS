@@ -5498,7 +5498,7 @@
 								<xsl:when test="contains($browserVersion,'Firefox') or contains($browserVersion,'Chrome')">
 									<div id="progress" class="progress progress-success progress-striped">
 										<div class="overlay">
-											<i class="fas fa-mouse-pointer">&#160;</i> and drop files here to upload
+											<i class="fas fa-mouse-pointer">&#160;</i> drag and drop files here to upload
 										</div>
 										<div class="bar">
 
@@ -5655,7 +5655,7 @@
 				$(".modal-backdrop").remove();
 			}-->
 			<xsl:text>
-       window.addEventListener("load", function()  {
+       (function(fn){ var run = function(){ if (window.jQuery !== undefined) { if (jQuery.fn.fileupload !== undefined) { fn(); return; } } setTimeout(run, 50); }; if (document.readyState === "complete") { run(); } else { window.addEventListener("load", run); } })(function()  {
         var uploadUrl = '/?ewCmd=</xsl:text><xsl:value-of select="$page/@ewCmd"/>\u0026<xsl:text>ewCmd2=FileUpload</xsl:text>\u0026<xsl:text>storageRoot=</xsl:text><xsl:value-of select="$targetPath"/><xsl:text>'
 
         $('#fileupload').fileupload({
@@ -10219,6 +10219,7 @@
 							<th>Options</th>
 						</tr>
 						<xsl:for-each select="/Page/Menu[@id='Newsletter']/MenuItem/MenuItem">
+							<xsl:sort data-type="number" select="@id" order="descending"/>
 							<xsl:sort select="Sent"/>
 							<tr>
 								<td>
