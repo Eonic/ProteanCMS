@@ -89,138 +89,140 @@
 				</xsl:if>
 				<div class="media-inner">
 					<!--<div class="matchHeight">-->
-					<xsl:if test="$itemLayout='float-img'">
-						<xsl:if test="Images/img/@src!=''">
-							<xsl:choose>
-								<xsl:when test="@noLink='true'">
-									<span class="list-image-span float-img">
-										<xsl:apply-templates select="." mode="displayThumbnail">
-											<xsl:with-param name="crop" select="$cropSetting" />
-											<xsl:with-param name="class">list-image</xsl:with-param>
-										</xsl:apply-templates>
-									</span>
-								</xsl:when>
-								<xsl:otherwise>
-									<a href="{$parentURL}" title="View more details on {GivenName/node()} {Surname/node()}" class="list-image-link float-img">
-										<xsl:apply-templates select="." mode="displayThumbnail">
-											<xsl:with-param name="crop" select="$cropSetting" />
-											<xsl:with-param name="no-strecth" select="false()" />
-											<xsl:with-param name="class">list-image</xsl:with-param>
-										</xsl:apply-templates>
-									</a>
-								</xsl:otherwise>
-							</xsl:choose>
-						</xsl:if>
-					</xsl:if>
-					<xsl:choose>
-						<xsl:when test="$title!='' and $heading!=''">
-							<xsl:variable name="headingNo" select="substring-after($heading,'h')"/>
-							<xsl:variable name="headingNoPlus" select="$headingNo + 1"/>
-							<xsl:variable name="listHeading">
-								<xsl:text>h</xsl:text>
-								<xsl:value-of select="$headingNoPlus"/>
-							</xsl:variable>
-							<xsl:element name="{$listHeading}">
-								<xsl:attribute name="class">
-									<xsl:text>title</xsl:text>
-								</xsl:attribute>
-								<a href="{$parentURL}">
-									<xsl:apply-templates select="." mode="getDisplayName"/>
-								</a>
-							</xsl:element>
-						</xsl:when>
-						<xsl:otherwise>
-							<xsl:choose>
-								<xsl:when test="$heading=''">
-									<xsl:choose>
-										<xsl:when test="@noLink='true'">
-											<h3 class="title">
-												<xsl:apply-templates select="." mode="getDisplayName"/>
-											</h3>
-										</xsl:when>
-										<xsl:otherwise>
-											<h3 class="title">
-												<a href="{$parentURL}">
-													<xsl:apply-templates select="." mode="getDisplayName"/>
-												</a>
-											</h3>
-										</xsl:otherwise>
-									</xsl:choose>
-								</xsl:when>
-								<xsl:otherwise>
-									<xsl:element name="{$heading}">
-										<xsl:attribute name="class">
-											<xsl:text>title</xsl:text>
-										</xsl:attribute>
-										<xsl:choose>
-											<xsl:when test="@noLink='true'">
-												<xsl:apply-templates select="." mode="getDisplayName"/>
-											</xsl:when>
-											<xsl:otherwise>
-												<a href="{$parentURL}">
-													<xsl:apply-templates select="." mode="getDisplayName"/>
-												</a>
-											</xsl:otherwise>
-										</xsl:choose>
-									</xsl:element>
-								</xsl:otherwise>
-							</xsl:choose>
-						</xsl:otherwise>
-					</xsl:choose>
+          <div class="media-inner-inner">
+            <xsl:if test="$itemLayout='float-img'">
+              <xsl:if test="Images/img/@src!=''">
+                <xsl:choose>
+                  <xsl:when test="@noLink='true'">
+                    <span class="list-image-span float-img">
+                      <xsl:apply-templates select="." mode="displayThumbnail">
+                        <xsl:with-param name="crop" select="$cropSetting" />
+                        <xsl:with-param name="class">list-image</xsl:with-param>
+                      </xsl:apply-templates>
+                    </span>
+                  </xsl:when>
+                  <xsl:otherwise>
+                    <a href="{$parentURL}" title="View more details on {GivenName/node()} {Surname/node()}" class="list-image-link float-img">
+                      <xsl:apply-templates select="." mode="displayThumbnail">
+                        <xsl:with-param name="crop" select="$cropSetting" />
+                        <xsl:with-param name="no-strecth" select="false()" />
+                        <xsl:with-param name="class">list-image</xsl:with-param>
+                      </xsl:apply-templates>
+                    </a>
+                  </xsl:otherwise>
+                </xsl:choose>
+              </xsl:if>
+            </xsl:if>
+            <xsl:choose>
+              <xsl:when test="$title!='' and $heading!=''">
+                <xsl:variable name="headingNo" select="substring-after($heading,'h')"/>
+                <xsl:variable name="headingNoPlus" select="$headingNo + 1"/>
+                <xsl:variable name="listHeading">
+                  <xsl:text>h</xsl:text>
+                  <xsl:value-of select="$headingNoPlus"/>
+                </xsl:variable>
+                <xsl:element name="{$listHeading}">
+                  <xsl:attribute name="class">
+                    <xsl:text>title</xsl:text>
+                  </xsl:attribute>
+                  <a href="{$parentURL}">
+                    <xsl:apply-templates select="." mode="getDisplayName"/>
+                  </a>
+                </xsl:element>
+              </xsl:when>
+              <xsl:otherwise>
+                <xsl:choose>
+                  <xsl:when test="$heading=''">
+                    <xsl:choose>
+                      <xsl:when test="@noLink='true'">
+                        <h3 class="title">
+                          <xsl:apply-templates select="." mode="getDisplayName"/>
+                        </h3>
+                      </xsl:when>
+                      <xsl:otherwise>
+                        <h3 class="title">
+                          <a href="{$parentURL}">
+                            <xsl:apply-templates select="." mode="getDisplayName"/>
+                          </a>
+                        </h3>
+                      </xsl:otherwise>
+                    </xsl:choose>
+                  </xsl:when>
+                  <xsl:otherwise>
+                    <xsl:element name="{$heading}">
+                      <xsl:attribute name="class">
+                        <xsl:text>title</xsl:text>
+                      </xsl:attribute>
+                      <xsl:choose>
+                        <xsl:when test="@noLink='true'">
+                          <xsl:apply-templates select="." mode="getDisplayName"/>
+                        </xsl:when>
+                        <xsl:otherwise>
+                          <a href="{$parentURL}">
+                            <xsl:apply-templates select="." mode="getDisplayName"/>
+                          </a>
+                        </xsl:otherwise>
+                      </xsl:choose>
+                    </xsl:element>
+                  </xsl:otherwise>
+                </xsl:choose>
+              </xsl:otherwise>
+            </xsl:choose>
 
 
-					
-					<xsl:if test="Title/node()!=''">
-						<h4 class="job-title">
-							<xsl:apply-templates select="Title" mode="displayBrief"/>
-						</h4>
-					</xsl:if>
-					<xsl:if test="$linked!='true'">
-					<xsl:apply-templates  select="." mode="social-links">
-						<xsl:with-param name="myName" select="$displayName"/>
-						<xsl:with-param name="iconSet" select="'icons-square'"/>
-						<xsl:with-param name="align" select="right"/>
-						<xsl:with-param name="icon-size" select="'fa-2x'"/>
-					</xsl:apply-templates>
 
-					</xsl:if>
-					<dl class="dl-horizontal">
-						<xsl:if test="Telephone/node()!=''">
-							<dt class="tel">
-								<xsl:call-template name="term2007" />
-								<xsl:text>: </xsl:text>
-							</dt>
-							<dd class="tel">
-								<xsl:apply-templates select="Telephone" mode="displayBrief"/>
-							</dd>
+            <xsl:if test="Title/node()!=''">
+              <h4 class="job-title">
+                <xsl:apply-templates select="Title" mode="displayBrief"/>
+              </h4>
+            </xsl:if>
+            <xsl:if test="$linked!='true'">
+              <xsl:apply-templates  select="." mode="social-links">
+                <xsl:with-param name="myName" select="$displayName"/>
+                <xsl:with-param name="iconSet" select="'icons-square'"/>
+                <xsl:with-param name="align" select="right"/>
+                <xsl:with-param name="icon-size" select="'fa-2x'"/>
+              </xsl:apply-templates>
 
-						</xsl:if>
-						<xsl:if test="Mobile/node()!=''">
-							<dt class="mobile">
-								<xsl:call-template name="term2080" />
-								<xsl:text>: </xsl:text>
-							</dt>
-							<dd>
-								<xsl:apply-templates select="Mobile" mode="displayBrief"/>
-							</dd>
-						</xsl:if>
-						<xsl:if test="Email/node()!=''">
-							<dt class="email">
-								<xsl:call-template name="term2009" />
-								<xsl:text>: </xsl:text>
-							</dt>
-							<dd>
-								<a href="mailto:{Email/node()}">
-									<xsl:apply-templates select="Email" mode="displayBrief"/>
-								</a>
-							</dd>
-						</xsl:if>
-					</dl>
+            </xsl:if>
+            <dl class="dl-horizontal">
+              <xsl:if test="Telephone/node()!=''">
+                <dt class="tel">
+                  <xsl:call-template name="term2007" />
+                  <xsl:text>: </xsl:text>
+                </dt>
+                <dd class="tel">
+                  <xsl:apply-templates select="Telephone" mode="displayBrief"/>
+                </dd>
 
-					<xsl:if test="Profile/node()!=''">
-						<xsl:apply-templates select="Profile/node()" mode="cleanXhtml"/>
-					</xsl:if>
-						<!--</div>-->
+              </xsl:if>
+              <xsl:if test="Mobile/node()!=''">
+                <dt class="mobile">
+                  <xsl:call-template name="term2080" />
+                  <xsl:text>: </xsl:text>
+                </dt>
+                <dd>
+                  <xsl:apply-templates select="Mobile" mode="displayBrief"/>
+                </dd>
+              </xsl:if>
+              <xsl:if test="Email/node()!=''">
+                <dt class="email">
+                  <xsl:call-template name="term2009" />
+                  <xsl:text>: </xsl:text>
+                </dt>
+                <dd>
+                  <a href="mailto:{Email/node()}">
+                    <xsl:apply-templates select="Email" mode="displayBrief"/>
+                  </a>
+                </dd>
+              </xsl:if>
+            </dl>
+
+            <xsl:if test="Profile/node()!=''">
+              <xsl:apply-templates select="Profile/node()" mode="cleanXhtml"/>
+            </xsl:if>
+            <!--</div>-->
+          </div>
 					<xsl:if test="not(@noLink='true')">
 						<div class="entryFooter">
 							
