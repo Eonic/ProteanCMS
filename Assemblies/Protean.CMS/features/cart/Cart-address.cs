@@ -66,7 +66,7 @@ namespace Protean
                         oPay.mcCurrency = mcCurrency;
 
                         GetCart(ref oCartElmt);
-                        if (moCartConfig["PaymentTypeButtons"].ToLowerInvariant() == "on")
+                        if (string.Equals(moCartConfig["PaymentTypeButtons"], "on", StringComparison.OrdinalIgnoreCase))
                         {
                             if (oCartElmt.SelectSingleNode("Shipping") != null & string.IsNullOrEmpty(moCartConfig["TermsContentId"]) & string.IsNullOrEmpty(moCartConfig["TermsAndConditions"]))
                             {

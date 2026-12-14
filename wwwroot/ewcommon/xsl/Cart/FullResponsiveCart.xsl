@@ -474,13 +474,14 @@
       <!-- Don't display delivery address if hideDeliveryADress attribute is present -->
       <div id="edit-addresses" class="row">
         <xsl:choose>
-          <xsl:when test="/Page/Contents/Content[@type='xform' and @name='Billing Address']">
-            <div class="col-md-12">
-              <div id="billingAddress" class="cartAddress box Default-Box">
-                <xsl:apply-templates select="/Page/Contents/Content[@type='xform' and @name='Billing Address']" mode="xform"/>
-              </div>
-            </div>
-          </xsl:when>
+			<xsl:when test="/Page/Contents/Content[@type='xform' and @name='Billing Address']">
+				<div class="col-md-12">
+					<div id="billingAddress" class="cartAddress box Default-Box">
+						<xsl:apply-templates select="/Page/Contents/Content[@type='xform' and @name='Billing Address']" mode="xform"/>
+					</div>
+				</div>
+			</xsl:when>
+
           <xsl:when test="Contact[@type='Billing Address']">
             <div class="col-md-6">
               <div id="billingAddress" class="cartAddress box Default-Box">
@@ -501,6 +502,7 @@
             <xsl:when test="/Page/Contents/Content[@type='xform' and @name='Delivery Address']">
               <div class="col-md-12">
                 <div id="deliveryAddress" class="cartAddress box Default-Box">
+					TEST
                   <xsl:apply-templates select="/Page/Contents/Content[@type='xform' and @name='Delivery Address']" mode="xform"/>
                 </div>
               </div>

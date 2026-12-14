@@ -413,7 +413,7 @@ namespace Protean
                         // more than one..
 
                         bool bPaymentTypeButtons = false;
-                        if ((moCartConfig["PaymentTypeButtons"]).ToLower() == "on")
+                        if (string.Equals(moCartConfig["PaymentTypeButtons"], "on", StringComparison.OrdinalIgnoreCase))
                             bPaymentTypeButtons = true;
 
                         bFirstRow = true;
