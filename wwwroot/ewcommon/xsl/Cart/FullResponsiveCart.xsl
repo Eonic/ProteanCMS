@@ -502,7 +502,7 @@
             <xsl:when test="/Page/Contents/Content[@type='xform' and @name='Delivery Address']">
               <div class="col-md-12">
                 <div id="deliveryAddress" class="cartAddress box Default-Box">
-					TEST
+					
                   <xsl:apply-templates select="/Page/Contents/Content[@type='xform' and @name='Delivery Address']" mode="xform"/>
                 </div>
               </div>

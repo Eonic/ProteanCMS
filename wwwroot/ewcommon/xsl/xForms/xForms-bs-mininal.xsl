@@ -4373,6 +4373,10 @@
 			</xsl:choose>
 		</input>
 
+		<input type="hidden" name="{$ref}" id="{$ref}" value="{value}">
+			<xsl:text> </xsl:text>
+		</input>
+
 		<input type="hidden" name="{$ref}-CountryCode" id="{$ref}-CountryCode" value="+44">
 			<xsl:text> </xsl:text>
 		</input>
@@ -4434,23 +4438,44 @@
 				<xsl:variable name="ref">
 					<xsl:apply-templates select="." mode="getRefOrBind"/>
 				</xsl:variable>
-			const telinput = document.querySelector("#<xsl:value-of select="$ref"/>-temp");
+			(function() {
+			var telinput = document.querySelector("#<xsl:value-of select="$ref"/>-temp");
+			if (!telinput) return;
+			var refName = "<xsl:value-of select="$ref"/>";
+			var form = telinput.form;
 
-
-			$("#<xsl:value-of select="$ref"/>-CountryCode").attr("value",'+44');
-
-			window.intlTelInput(telinput, {
+			var iti = window.intlTelInput(telinput, {
 			initialCountry: "gb",
 			preferredCountries: ["gb"],
 			separateDialCode: true,
-			utilsScript: "/ewcommon/js/intlTelInput/js/utils.js",
-			hiddenInput: "<xsl:value-of select="$ref"/>"
+			utilsScript: "/ewcommon/js/intlTelInput/js/utils.js"
 			});
 
-			telinput.addEventListener("countrychange", function() {
-				var countryCode = $("div.iti__selected-dial-code")[0].innerText;
-					$("#<xsl:value-of select="$ref"/>-CountryCode").attr("value",countryCode);
-				});
+			function syncTel() {
+				var hidden = document.getElementById(refName);
+				var dial = iti.getSelectedCountryData().dialCode;
+				var code = dial ? "+" + dial : "+44";
+				var number = iti.getNumber();
+				if (!number) {
+					var raw = telinput.value.replace(/[^0-9]/g, "").replace(/^0+/, "");
+					number = raw ? code + raw : "";
+				}
+				if (hidden) hidden.value = number;
+				var codeFields = document.querySelectorAll('[id="' + refName + '-CountryCode"], [name="' + refName + 'CountryCode"], [name="' + refName + '-CountryCode"]');
+				for (var i = 0; i &lt; codeFields.length; i++) { codeFields[i].value = code; }
+				var valid = !telinput.value || iti.isValidNumber() !== false;
+				telinput.setCustomValidity(valid ? "" : "Please enter a valid phone number");
+				telinput.classList.toggle("is-invalid", !valid);
+			}
+
+			telinput.addEventListener("input", syncTel);
+			telinput.addEventListener("change", syncTel);
+			telinput.addEventListener("blur", syncTel);
+			telinput.addEventListener("countrychange", syncTel);
+			if (form) form.addEventListener("submit", syncTel, true);
+			if (form) form.addEventListener("click", function(e) { if (e.target.closest("button, input[type=submit]")) syncTel(); }, true);
+			syncTel();
+			})();
 			});
 
 
