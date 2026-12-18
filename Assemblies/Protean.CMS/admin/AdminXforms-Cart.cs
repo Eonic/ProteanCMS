@@ -1008,7 +1008,7 @@ namespace Protean
                         for (int snCount = 0, loopTo = aSellerNotes.Length - 1; snCount <= loopTo; snCount++)
                         {
                             string replaceWith = " ";
-                            string removedBreaks = convertEntitiesToCodes(aSellerNotes[snCount]).Replace("\r\n", replaceWith).Replace("\n", replaceWith).Replace("\r", replaceWith).Replace("\\n", replaceWith);
+                            string removedBreaks = convertEntitiesToCodes(aSellerNotes[snCount]).Replace("\r\n", replaceWith).Replace("\n", replaceWith).Replace("\r", replaceWith).Replace("\\n", replaceWith).Replace("<","&lt;").Replace(">", "&gt;");
                             cSellerNotesHtml = cSellerNotesHtml + "<li>" + removedBreaks + "</li>";
                         }
                         ;

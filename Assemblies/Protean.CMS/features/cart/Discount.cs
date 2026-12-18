@@ -398,8 +398,29 @@ namespace Protean
                         XmlElement root = oFinalDiscounts.CreateElement("Discounts");
                         oFinalDiscounts.AppendChild(root);
                         XmlNodeList discountNodes = oXmlDiscounts.SelectNodes("//Discount");
-                        foreach (XmlNode discountNode in discountNodes)
-                        {                           
+                        var discountNodeList = new System.Collections.Generic.List<XmlNode>();
+                        foreach (XmlNode discountNodeItem in discountNodes)
+                        {
+                            discountNodeList.Add(discountNodeItem);
+                        }
+                        foreach (XmlNode discountNode in discountNodeList)
+                        {
+                            // Single code rules only apply when the matching code has been entered.
+                            // They are still returned without a code so the discount code box is shown (bHasPromotionalDiscounts).
+                            int.TryParse(discountNode.SelectSingleNode("nDiscountCodeType")?.InnerText, out int nRuleCodeType);
+                            if (nRuleCodeType == (int)promoCodeType.SingleCode)
+                            {
+                                string cRuleUserCode = (discountNode.SelectSingleNode("cDiscountUserCode")?.InnerText ?? "").Trim();
+                                if (cRuleUserCode != "")
+                                {
+                                    bHasPromotionalDiscounts = true;
+                                }
+                                if (!string.Equals(cRuleUserCode, (AppliedCode ?? "").Trim(), StringComparison.OrdinalIgnoreCase))
+                                {
+                                    discountNode.ParentNode.RemoveChild(discountNode);
+                                    continue;
+                                }
+                            }
                             if (oDisProvider != null)
                             {
                                 isApplicable = oDisProvider.CheckDiscountApplicable(discountNode, ref oCartXML, out ProviderType);
@@ -2562,14 +2583,21 @@ namespace Protean
                                 sSql = "select * from tblCartOrder where nCartOrderKey=" + myCart.mnCartId;
                                 oDs = myWeb.moDbHelper.getDataSetForUpdate(sSql, "Order", "Cart");
                                 XmlElement xmlNotes = null;
+                                XmlElement xmlPromo = null;
                                 var xmlDoc = new XmlDocument();
 
                                 foreach (DataRow oRow in oDs.Tables["Order"].Rows)
                                 {
                                     if (oRow["cClientNotes"] != DBNull.Value && !string.IsNullOrEmpty(oRow["cClientNotes"].ToString()))
                                     {
-                                        xmlDoc.LoadXml(Convert.ToString(oRow["cClientNotes"]));
-                                        xmlNotes = (XmlElement)xmlDoc.SelectSingleNode("Notes/PromotionalCode");
+                                        try
+                                        {
+                                            xmlDoc.LoadXml(Convert.ToString(oRow["cClientNotes"]));
+                                        }
+                                        catch {
+                                            xmlDoc.LoadXml("<Notes><Notes>" + Convert.ToString(oRow["cClientNotes"]) + "</Notes><PromotionalCode/></Notes>");
+                                        }
+                                        xmlPromo = (XmlElement)xmlDoc.SelectSingleNode("Notes/PromotionalCode");
                                     }
                                     oRow["cClientNotes"] = null;
                                 }
@@ -2578,7 +2606,7 @@ namespace Protean
                                 oDs = null;
                                 if (xmlNotes != null)
                                 {
-                                    sPromoCode = xmlNotes.InnerText;
+                                    sPromoCode = xmlPromo.InnerText;
                                 }
 
                                 UpdatePackagingforRemovePromoCode(myCart.mnCartId, sPromoCode);

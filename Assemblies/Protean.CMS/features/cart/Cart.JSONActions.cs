@@ -1134,6 +1134,26 @@ namespace Protean
                         oDs = myWeb.moDbHelper.getDataSetForUpdate(sSql, "Order", "Cart");
                         foreach (DataRow oRow in oDs.Tables["Order"].Rows)
                         {
+
+                            if (oRow["cClientNotes"] == "")
+                            {
+                                message = "<Notes><Notes>" + message + "</Notes><PromotionalCode/></Notes>";
+                            }
+                            else
+                            {
+                                var xmlDoc = new XmlDocument();
+                                xmlDoc.LoadXml(Convert.ToString(oRow["cClientNotes"]));
+                                if (xmlDoc.SelectSingleNode("Notes/Notes") == null)
+                                {
+                                    XmlElement subnotes = xmlDoc.CreateElement("Notes");
+                                    subnotes.InnerText = message;
+                                    xmlDoc.DocumentElement.AppendChild(subnotes);
+                                }
+                                else { 
+                                    xmlDoc.SelectSingleNode("Notes/Notes").InnerText = message;
+                                }
+                                message = xmlDoc.OuterXml;
+                            }
                             oRow["cClientNotes"] = message;
                         }
 
