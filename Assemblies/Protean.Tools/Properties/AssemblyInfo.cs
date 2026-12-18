@@ -34,8 +34,8 @@ using System.Runtime.InteropServices;
 // [assembly: AssemblyVersion("1.0.*")]
 
 
-[assembly: AssemblyVersion("6.1.59.193")]
-[assembly: AssemblyFileVersion("6.1.59.193")]
+[assembly: AssemblyVersion("6.1.59.195")]
+[assembly: AssemblyFileVersion("6.1.59.195")]
 
 
 [assembly: AssemblyInformationalVersion("0.0.0.115")]

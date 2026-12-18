@@ -3817,12 +3817,12 @@
     <xsl:variable name="pageURL">
       <xsl:choose>
         <xsl:when test="$currentPageDetail='true'">
-          <xsl:apply-templates select="$menu/MenuItem/descendant-or-self::MenuItem[@id=/Page/@id]" mode="getHref"/>!
+          <xsl:apply-templates select="$menu/MenuItem/descendant-or-self::MenuItem[@id=/Page/@id]" mode="getHref"/>
         </xsl:when>
         <xsl:otherwise>
           <xsl:choose>
             <xsl:when test="$menu/descendant-or-self::MenuItem[@id=$contentParId]/@url='/'">
-              <xsl:call-template name="getSiteURL"/>!!
+              <xsl:call-template name="getSiteURL"/>
             </xsl:when>
             <xsl:otherwise>
               <xsl:choose>
