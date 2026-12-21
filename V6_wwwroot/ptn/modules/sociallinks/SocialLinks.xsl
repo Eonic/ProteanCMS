@@ -196,7 +196,25 @@
           </xsl:if>
         </a>
       </xsl:if>
-      <xsl:if test="@twitterURL!=''">
+		<xsl:if test="@instagramURL!=''">
+			<a href="{@instagramURL}" aria-label="{$myName} on Instagram" class="social-id-in" style="padding-left:{$half-spacing}{$spacing-unit};padding-right:{$half-spacing}{$spacing-unit};padding-bottom:{$spacing}{$spacing-unit};order:{$i-order}">
+				<xsl:if test="$blank='true'">
+					<xsl:attribute name="target">_blank</xsl:attribute>
+				</xsl:if>
+				<span class="fa-stack fa-lg">
+					<i class="{$icon-class} fa-stack-2x">&#160;</i>
+					<i class="fa-brands fa-instagram fa-stack-1x fa-inverse">&#160;</i>
+					<span class="visually-hidden">
+						<xsl:value-of select="$myName"/> on Instagram
+					</span>
+				</span> 
+				<xsl:if test="$layout='vertical'">
+					<xsl:text>Instagram</xsl:text>
+				</xsl:if>
+			</a>
+		</xsl:if>
+
+		<xsl:if test="@twitterURL!=''">
         <a href="{@twitterURL}" aria-label="{$myName} on Twitter" class="social-id-tw" style="padding-left:{$half-spacing}{$spacing-unit};padding-right:{$half-spacing}{$spacing-unit};padding-bottom:{$spacing}{$spacing-unit};order:{$x-order}">
           <xsl:if test="$blank='true'">
             <xsl:attribute name="target">_blank</xsl:attribute>
@@ -263,24 +281,7 @@
             <xsl:text>Youtube</xsl:text>
           </xsl:if>
         </a>
-      </xsl:if>
-      <xsl:if test="@instagramURL!=''">
-        <a href="{@instagramURL}" aria-label="{$myName} on Instagram" class="social-id-ig" style="padding-left:{$half-spacing}{$spacing-unit};padding-right:{$half-spacing}{$spacing-unit};padding-bottom:{$spacing}{$spacing-unit};order:{$i-order}">
-          <xsl:if test="$blank='true'">
-            <xsl:attribute name="target">_blank</xsl:attribute>
-          </xsl:if>
-			<span class="fa-stack fa-lg">
-				<i class="{$icon-class} fa-stack-2x">&#160;</i>
-				<i class="fa-brands fa-instagram fa-stack-1x fa-inverse">&#160;</i>
-				<span class="visually-hidden">
-					<xsl:value-of select="$myName"/> on Instagram
-				</span>
-			</span>
-          <xsl:if test="$layout='vertical'">
-            <xsl:text>Instagram</xsl:text>
-          </xsl:if>
-        </a>
-      </xsl:if>
+      </xsl:if>     
       <xsl:if test="@spotifyURL!=''">
         <a href="{@spotifyURL}" aria-label="{$myName} on Spotify" class="social-id-isp" style="padding-left:{$half-spacing}{$spacing-unit};padding-right:{$half-spacing}{$spacing-unit};padding-bottom:{$spacing}{$spacing-unit};">
           <xsl:if test="$blank='true'">

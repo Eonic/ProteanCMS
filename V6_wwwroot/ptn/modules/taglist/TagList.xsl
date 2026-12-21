@@ -212,7 +212,7 @@
       <h1 class="detail-title">
         <xsl:value-of select="Name/node()"/>
       </h1>
-      <div class="">
+		<div class="OrganisationList">
         <xsl:apply-templates select="." mode="contentColumns"/>
         <xsl:apply-templates select="Content" mode="displayBrief">
           <xsl:sort select="@publish" order="descending"/>
