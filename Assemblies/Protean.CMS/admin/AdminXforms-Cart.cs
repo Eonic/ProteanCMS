@@ -1010,8 +1010,7 @@ namespace Protean
                             string replaceWith = " ";
                             string removedBreaks = convertEntitiesToCodes(aSellerNotes[snCount]).Replace("\r\n", replaceWith).Replace("\n", replaceWith).Replace("\r", replaceWith).Replace("\\n", replaceWith).Replace("<","&lt;").Replace(">", "&gt;");
                             cSellerNotesHtml = cSellerNotesHtml + "<li>" + removedBreaks + "</li>";
-                        }
-                        ;
+                        };
                         tempElement.InnerXml = cSellerNotesHtml + "</ul>";
 
                         string argsClass = "";

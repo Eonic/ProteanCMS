@@ -101,7 +101,16 @@
     </body>
   </xsl:template>
 
-  <!--   ########################   Main Email Layout   ############################   -->
+	<xsl:template match="*" mode="themeModuleClassExtrasListItem">
+		<xsl:param name="parentId"/>
+		<xsl:variable name="parentModule" select="$page/Contents/Content[@id=$parentId]"/>
+
+		<xsl:if test="$parentModule/@modAnim and $parentModule/@modAnim!=''">
+			<xsl:text> animate__animated moduleAnimate-invisible</xsl:text>
+		</xsl:if>
+	</xsl:template>
+
+	<!--   ########################   Main Email Layout   ############################   -->
 
   <xsl:template match="Page" mode="bodyLayout">
     <xsl:apply-templates select="." mode="mainLayout"/>

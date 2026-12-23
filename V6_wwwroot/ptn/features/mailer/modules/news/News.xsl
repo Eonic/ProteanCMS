@@ -12,6 +12,45 @@
     <!-- this is empty because we want this on individual listing panels not the containing module-->
   </xsl:template>
 
+	<xsl:template match="Content[@type='Module' and contains(@moduleType,'NewsList')]" mode="displayBrief">
+		<!-- Set Variables -->
+		<xsl:variable name="contentType" select="@contentType" />
+		<xsl:variable name="queryStringParam" select="concat('startPos',@id)"/>
+		<xsl:variable name="startPos" select="number(concat('0',/Page/Request/QueryString/Item[@name=$queryStringParam]))"/>
+
+		<xsl:variable name="contentList">
+			<xsl:apply-templates select="." mode="getContent">
+				<xsl:with-param name="contentType" select="'NewsArticle'" />
+				<xsl:with-param name="startPos" select="$startPos" />
+			</xsl:apply-templates>
+		</xsl:variable>
+
+		<xsl:variable name="totalCount">
+			<xsl:choose>
+				<xsl:when test="@display='related'">
+					<xsl:value-of select="count(Content[@type=$contentType])"/>
+				</xsl:when>
+				<xsl:otherwise>
+					<xsl:value-of select="count(/Page/Contents/Content[@type=$contentType])"/>
+				</xsl:otherwise>
+			</xsl:choose>
+		</xsl:variable>
+
+		<!-- Output Module -->
+		<table class="ContentList" cellspacing="0" cellpadding="0" width="100%" style="width:100%;">
+			<xsl:if test="count(ms:node-set($contentList)/*) &gt; 0">
+				<xsl:call-template name="outputContentListTDs">
+					<xsl:with-param name="contentList" select="$contentList" />
+					<xsl:with-param name="cols" select="1" />
+					<xsl:with-param name="sortBy" select="@sortBy" />
+					<xsl:with-param name="colWidth">
+						<xsl:value-of select="floor(100 div @cols)"/>
+					</xsl:with-param>
+				</xsl:call-template>
+			</xsl:if>
+		</table>
+	</xsl:template>
+	
   <!-- NewsArticle Brief -->
   <xsl:template match="Content[@type='NewsArticle']" mode="displayBrief">
     <xsl:param name="sortBy"/>
@@ -35,9 +74,7 @@
       </xsl:if>
       <xsl:value-of select="$class"/>
       <xsl:text> </xsl:text>
-      <xsl:apply-templates select="." mode="themeModuleClassExtrasListItem">
-        <xsl:with-param name="parentId" select="$parentId"/>
-      </xsl:apply-templates>
+
     </xsl:variable>
     <xsl:variable name="cropSetting">
       <xsl:choose>
@@ -58,6 +95,9 @@
         <xsl:if test="Images/img/@src!=''">
           <a href="{$parentURL}" class="list-image-link">
             <xsl:apply-templates select="." mode="displayThumbnail">
+				<xsl:with-param name="width" select="'150'" />
+				<xsl:with-param name="height" select="'150'" />
+				<xsl:with-param name="align" select="'right'" />
               <xsl:with-param name="crop" select="$cropSetting" />
               <xsl:with-param name="class">list-image img-fluid</xsl:with-param>
             </xsl:apply-templates>
@@ -129,7 +169,6 @@
             </div>
           </xsl:if>
           <div class="entryFooter">
-            <xsl:apply-templates select="." mode="displayTags"/>
             <xsl:apply-templates select="." mode="moreLink">
               <xsl:with-param name="link" select="$parentURL"/>
               <xsl:with-param name="stretchLink" select="$linked"/>

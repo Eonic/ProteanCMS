@@ -332,7 +332,7 @@
           </div>
           <table border="0" cellpadding="0" cellspacing="0" width="100%" style="width:100%;padding-bottom:{$boxMargin}px">
             <tr>
-              <td width="100%" style="width:100%;">
+              <td class="emailModulePadding" width="100%" style="width:100%;">
                 <table border="0" cellpadding="0" cellspacing="0" width="100%" style="width:100%;">
                   <xsl:if test="@title!=''">
                     <tr>
@@ -664,25 +664,26 @@
     <xsl:param name="colWidth" />
     <xsl:if test="ms:node-set($contentList)/*">
       <tr>
-        <xsl:for-each select="ms:node-set($contentList)/*[position() &lt;= $cols]">
-          <xsl:choose>
+          <xsl:choose>			  
             <xsl:when test="$cols='1'">
-              <td width="{$colWidth}%" style="width:{$colWidth}%;vertical-align:" class="emailModulePadding" valign="top">
+				<xsl:for-each select="ms:node-set($contentList)/*">
+					<tr>
                 <xsl:apply-templates select="." mode="displayBrief">
                   <xsl:with-param name="sortBy" select="$sortBy"/>
-                  <xsl:with-param name="colCount" select="1"/>
                 </xsl:apply-templates>
-              </td>
+					</tr>
+				</xsl:for-each>
             </xsl:when>
             <xsl:otherwise>
-              <td width="{$colWidth}%" style="width:{$colWidth}%;vertical-align:top;" class="emailModulePadding emailCol" valign="top">
-                <xsl:apply-templates select="." mode="displayBrief">
-                  <xsl:with-param name="sortBy" select="$sortBy"/>
-                </xsl:apply-templates>
-              </td>
+            <xsl:for-each select="ms:node-set($contentList)/*[position() &lt;= $cols]">
+                  <td width="{$colWidth}%" style="width:{$colWidth}%;vertical-align:top;" class="emailModulePadding emailCol" valign="top">
+                    <xsl:apply-templates select="." mode="displayBrief">
+                      <xsl:with-param name="sortBy" select="$sortBy"/>
+                    </xsl:apply-templates>
+                  </td>
+            </xsl:for-each>
             </xsl:otherwise>
           </xsl:choose>
-        </xsl:for-each>
       </tr>
       <xsl:call-template name="outputContentListTDs">
         <xsl:with-param name="colWidth" select="$colWidth"/>
@@ -1410,6 +1411,8 @@
   <xsl:template match="Content | MenuItem" mode="displayThumbnail">
     <xsl:param name="style"/>
     <xsl:param name="align"/>
+	  <xsl:param name="width"/>
+	  <xsl:param name="height"/>
     <xsl:param name="hspace"/>
     <xsl:param name="vspace"/>
     <!-- IF SO THAT we don't get empty tags if NO IMAGE -->
@@ -1448,12 +1451,27 @@
           </xsl:otherwise>
         </xsl:choose>
       </xsl:variable>
-      <xsl:variable name="max-width">
-        <xsl:apply-templates select="." mode="getThWidth"/>
-      </xsl:variable>
-      <xsl:variable name="max-height">
-        <xsl:apply-templates select="." mode="getThHeight"/>
-      </xsl:variable>
+		<xsl:variable name="max-width">
+			<xsl:choose>
+				<xsl:when test="$width!=''">
+					<xsl:value-of select="$width"/>
+				</xsl:when>
+				<xsl:otherwise>
+					<xsl:apply-templates select="." mode="getThWidth"/>
+				</xsl:otherwise>
+			</xsl:choose>
+		</xsl:variable>
+
+		<xsl:variable name="max-height">
+			<xsl:choose>
+				<xsl:when test="$height!=''">
+					<xsl:value-of select="$height"/>
+				</xsl:when>
+				<xsl:otherwise>
+					<xsl:apply-templates select="." mode="getThHeight"/>
+				</xsl:otherwise>
+			</xsl:choose>
+		</xsl:variable>
 
       <!-- IF Image to resize -->
       <xsl:if test="$src!=''">
