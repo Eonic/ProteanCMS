@@ -2041,6 +2041,7 @@
 		<xsl:variable name="selectedName">
 			<xsl:value-of select="/Page/Menu/descendant-or-self::MenuItem[@id=$selectedValue]/@name"/>
 		</xsl:variable>
+		<xsl:variable name="rootpage" select="@data-rootpage"/>
 		<div class="pick-page">
 			<input type="hidden" class="form-control" placeholder="select page" name="{$ref}" id="{$ref}" value="{$selectedValue}" test="{$ref}"/>
 			<div class="input-group">
@@ -2066,16 +2067,27 @@
 					<div class="modal-content">
 						<div class="modal-body">
 							<ul id="MenuTree" class="list-group">
-								<xsl:apply-templates select="/Page/Menu/MenuItem" mode="siteTreePage">
-									<xsl:with-param name="level">1</xsl:with-param>
-									<xsl:with-param name="ref" select="$ref2" />
-									<xsl:with-param name="selectedValue" select="$selectedValue" />
-								</xsl:apply-templates>
-								<xsl:apply-templates select="/Page/Menu/MenuItem/MenuItem[DisplayName/@siteTemplate='micro']" mode="siteTreePage">
-									<xsl:with-param name="level">1</xsl:with-param>
-									<xsl:with-param name="ref" select="$ref2" />
-									<xsl:with-param name="selectedValue" select="$selectedValue" />
-								</xsl:apply-templates>
+								<xsl:choose>
+									<xsl:when test="$rootpage!=''">
+										<xsl:apply-templates select="/Page/Menu/descendant-or-self::MenuItem[@id=$rootpage]" mode="siteTreePage">
+											<xsl:with-param name="level">1</xsl:with-param>
+											<xsl:with-param name="ref" select="$ref2" />
+											<xsl:with-param name="selectedValue" select="$selectedValue" />
+										</xsl:apply-templates>
+									</xsl:when>
+									<xsl:otherwise>
+										<xsl:apply-templates select="/Page/Menu/MenuItem" mode="siteTreePage">
+											<xsl:with-param name="level">1</xsl:with-param>
+											<xsl:with-param name="ref" select="$ref2" />
+											<xsl:with-param name="selectedValue" select="$selectedValue" />
+										</xsl:apply-templates>
+										<xsl:apply-templates select="/Page/Menu/MenuItem/MenuItem[DisplayName/@siteTemplate='micro']" mode="siteTreePage">
+											<xsl:with-param name="level">1</xsl:with-param>
+											<xsl:with-param name="ref" select="$ref2" />
+											<xsl:with-param name="selectedValue" select="$selectedValue" />
+										</xsl:apply-templates>
+									</xsl:otherwise>
+								</xsl:choose>
 							</ul>
 						</div>
 					</div>
