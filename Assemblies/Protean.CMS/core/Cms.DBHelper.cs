@@ -3726,9 +3726,12 @@ namespace Protean
                                         addNewTextNode("dUpdateDate", ref argoNode1, XmlDate(DateTime.Now, true), true, true);
                                         oTableNode = (XmlElement)argoNode1;
                                     }
-                                    XmlNode argoNode2 = oTableNode;
-                                    addNewTextNode("nUpdateDirId", ref argoNode2, mnUserId.ToString(), true, true);
-                                    oTableNode = (XmlElement)argoNode2; // always force this
+                                    if (!IsUpdateUserForced(oInstance))
+                                    {
+                                        XmlNode argoNode2 = oTableNode;
+                                        addNewTextNode("nUpdateDirId", ref argoNode2, mnUserId.ToString(), true, true);
+                                        oTableNode = (XmlElement)argoNode2;
+                                    }
                                     break;
                                 }
 
@@ -3863,9 +3866,12 @@ namespace Protean
                                         oTableNode = (XmlElement)argoNode7;
                                     }
 
-                                    XmlNode argoNode8 = oTableNode;
-                                    addNewTextNode("nUpdateDirId", ref argoNode8, mnUserId.ToString(), true, true);
-                                    oTableNode = (XmlElement)argoNode8; // always force this
+                                    if (!IsUpdateUserForced(oInstance))
+                                    {
+                                        XmlNode argoNode8 = oTableNode;
+                                        addNewTextNode("nUpdateDirId", ref argoNode8, mnUserId.ToString(), true, true);
+                                        oTableNode = (XmlElement)argoNode8;
+                                    }
                                     if (oInstance.SelectSingleNode("descendant-or-self::nStatus") is null)
                                     {
                                         XmlNode argoNode9 = oTableNode;
@@ -3920,6 +3926,12 @@ namespace Protean
                     return "";
                 }
 
+            }
+
+            private static bool IsUpdateUserForced(XmlElement oInstance)
+            {
+                return oInstance.SelectSingleNode("*/nUpdateDirId[@force='true']") is XmlElement updateUser
+                    && !string.IsNullOrEmpty(updateUser.InnerText);
             }
 
             protected long tidyAuditId(ref XmlElement oInstance, objectTypes objectType, long nKey)
@@ -7635,7 +7647,7 @@ namespace Protean
 
             }
 
-            public XmlElement GetUserContentXml(int nUserId, XmlElement oPageDetail)
+            public XmlElement GetUserContentXml(long nUserId, XmlElement oPageDetail)
             {
                 PerfMonLog("DBHelper", "GetUserContentXml");
                 try

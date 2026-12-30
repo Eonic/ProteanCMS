@@ -669,6 +669,10 @@ $.fn.prepareAdminXform = function () {
         });
     };
 
+    $(this).find('.pick-user').each(function () {
+        initialisePickUser($(this));
+    });
+
     if ($(this).find('textarea.pickImage').exists()) {
         $(this).find('textarea.pickImage').each(function (i) {
             $(this).text($(this).text().replace('></img>', '/>'))
@@ -850,6 +854,118 @@ $.fn.prepareAdminXform = function () {
     }
 
 };
+
+function initialisePickUser($control) {
+    var ref = $control.data('ref');
+    var $value = $control.find('.pick-user-value');
+    var $display = $control.find('.pick-user-display');
+    var $modal = $(document.getElementById('pickUserModal-' + ref));
+    var $search = $modal.find('.pick-user-search');
+    var $status = $modal.find('.pick-user-status');
+    var $results = $modal.find('.pick-user-results');
+    var searchTimer;
+    var searchRequest;
+
+    function callApi(method, data) {
+        return $.ajax('/ewapi/Cms.Admin/' + method, {
+            data: JSON.stringify(data),
+            contentType: 'application/json',
+            dataType: 'json',
+            type: 'POST'
+        });
+    }
+
+    function describeUser(user) {
+        var $details = $('<span></span>');
+        $details.append($('<strong></strong>').text(user.name || user.username));
+        if (user.email) {
+            $details.append($('<span class="text-muted ms-2"></span>').text(user.email));
+        }
+        if (!user.active) {
+            $details.append('<span class="badge bg-secondary ms-2">Inactive</span>');
+        }
+        return $details;
+    }
+
+    function showCurrentUser() {
+        var userId = $.trim($value.val());
+        if (!userId || userId === '0') {
+            $display.text('No user set');
+            return;
+        }
+        $display.html('<i class="fas fa-spinner fa-spin"> </i>');
+        callApi('GetUser', { userId: userId }).done(function (user) {
+            if (user.id) {
+                $display.empty().append(describeUser(user));
+            } else if (user.ClassName) {
+                // a serialised server exception, returned with status 200 when debug is on
+                $display.text('Unable to load user (ID ' + userId + ')');
+            } else {
+                $display.text('Unknown user (ID ' + userId + ')');
+            }
+        }).fail(function () {
+            $display.text('Unable to load user (ID ' + userId + ')');
+        });
+    }
+
+    function searchUsers() {
+        var term = $.trim($search.val());
+        clearTimeout(searchTimer);
+        if (searchRequest) {
+            searchRequest.abort();
+        }
+        $results.empty();
+        if (term.length < 2) {
+            $status.text('Enter at least 2 characters of a name or email address.');
+            return;
+        }
+        $status.html('<i class="fas fa-spinner fa-spin"> </i> Searching...');
+        searchRequest = callApi('SearchUsers', { search: term }).done(function (data) {
+            if (!data.users) {
+                $status.text('The user search failed.');
+                return;
+            }
+            if (!data.users.length) {
+                $status.text('No users found.');
+                return;
+            }
+            $status.text(data.truncated ? 'Showing the first ' + data.users.length + ' matches, refine your search to see others.' : '');
+            $.each(data.users, function (i, user) {
+                var $item = $('<button type="button" class="list-group-item list-group-item-action"><i class="fas fa-user me-2"> </i></button>');
+                $item.append(describeUser(user));
+                $item.append($('<small class="d-block text-muted"></small>').text('Username: ' + user.username));
+                $item.on('click', function () {
+                    $value.val(user.id).trigger('change');
+                    $display.empty().append(describeUser(user));
+                    bootstrap.Modal.getOrCreateInstance($modal[0]).hide();
+                });
+                $results.append($item);
+            });
+        }).fail(function (xhr, textStatus) {
+            if (textStatus !== 'abort') {
+                $status.text('The search failed, please try again.');
+            }
+        });
+    }
+
+    $search.off('.pickUser')
+        .on('input.pickUser', function () {
+            clearTimeout(searchTimer);
+            searchTimer = setTimeout(searchUsers, 300);
+        })
+        .on('keydown.pickUser', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                searchUsers();
+            }
+        });
+    $modal.find('.pick-user-search-button').off('.pickUser').on('click.pickUser', searchUsers);
+    $modal.off('.pickUser').on('shown.bs.modal.pickUser', function () {
+        $search.trigger('focus');
+    });
+
+    showCurrentUser();
+}
 
 function passImgToForm(targetForm, targetField) {
     cUrl = document.forms['imageDetailsForm'].elements['cPathName'].value

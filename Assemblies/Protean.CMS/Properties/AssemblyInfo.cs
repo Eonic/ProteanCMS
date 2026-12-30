@@ -35,10 +35,10 @@ using System.Runtime.InteropServices;
 // [assembly: AssemblyVersion("1.0.*")]
 
 
-[assembly: AssemblyVersion("6.1.59.455")]
-[assembly: AssemblyFileVersion("6.1.59.455")]
+[assembly: AssemblyVersion("6.1.59.470")]
+[assembly: AssemblyFileVersion("6.1.59.470")]
 [assembly: NeutralResourcesLanguage("en")]
 
-[assembly: AssemblyInformationalVersion("0.0.0.2860")]
+[assembly: AssemblyInformationalVersion("0.0.0.2875")]
 
 

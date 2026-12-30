@@ -396,6 +396,7 @@ namespace Protean
                                         {
                                             oPrmLoc = (XmlElement)oInstance.SelectSingleNode("Location");
                                         }
+                                        // Direct children only: instance/Locations/Location belongs to xFormContentLocations
                                         foreach (XmlElement oLocation in oInstance.SelectNodes("Location"))
                                         {
                                             long sPrimary = 0L;
@@ -433,7 +434,18 @@ namespace Protean
                                                     setContentLocationByRef(cleanFref, (int)savedId, (int)sPrimary, 0, oLocation.GetAttribute("position"), displayOrder);
                                                 }
                                             }
-
+                                            else if (!string.IsNullOrEmpty(oLocation.GetAttribute("pgid")))
+                                            {
+                                                long pageId = Convert.ToInt64(oLocation.GetAttribute("pgid"));
+                                                bool isPrimary = sPrimary == 1L;
+                                                bool isCascade = oInstance.SelectSingleNode("*/bCascade")?.InnerText == "true";
+                                                if (isPrimary && pageId > 0L)
+                                                {
+                                                    // setContentLocation does not demote the previous primary page
+                                                    ExeProcessSql($"update tblContentLocation set bPrimary = 0 where nContentId = {savedId} and nStructId <> {pageId}");
+                                                }
+                                                setContentLocation(pageId, savedId, isPrimary, isCascade, isPrimary, oLocation.GetAttribute("position"), true, displayOrder);
+                                            }
                                             else if (!string.IsNullOrEmpty(oLocation.GetAttribute("id")))
                                             {
                                                 setContentLocation(Convert.ToInt64(oLocation.GetAttribute("id")), savedId, Convert.ToBoolean(sPrimary), false, false, oLocation.GetAttribute("position"), true, displayOrder);

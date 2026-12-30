@@ -2338,7 +2338,7 @@ namespace Protean
                             {
                                 sAdminLayout = "UserContent";
                                 oPageDetail.AppendChild(myWeb.moDbHelper.GetUserXML(Convert.ToInt64(myWeb.moRequest["dirId"]), true));
-                                oPageDetail.AppendChild(myWeb.moDbHelper.GetUserContentXml((int)Convert.ToInt16("0" + myWeb.moRequest["dirId"]), oPageDetail));
+                                oPageDetail.AppendChild(myWeb.moDbHelper.GetUserContentXml(Convert.ToInt64("0" + myWeb.moRequest["dirId"]), oPageDetail));
                                 break;
                             }
                         case "ListUserContacts":

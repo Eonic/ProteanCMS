@@ -600,7 +600,7 @@ namespace Protean
                         {
                             myWeb.mbAdminMode = true;
                             XmlElement argoPageDetail = null;
-                            int ncount = 0;
+                            int ncount = 50;
                             myWeb.GetPageContentFromSelect(WhereSql, ref ncount, oContentsNode: ref oContentNode, oPageDetail: ref argoPageDetail, false, cOrderBy: "", distinct: true);
                             myWeb.mbAdminMode = false;
                         }

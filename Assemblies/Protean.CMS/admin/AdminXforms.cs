@@ -437,7 +437,10 @@ namespace Protean
                 /// <returns></returns>
                 /// <remarks></remarks>
 
-                //public virtual XmlElement xFrmEditDirectoryItem(long id = 0L, string cDirectorySchemaName = "User", long parId = 0L, string cXformName = "")
+                //public virtual XmlElement xFrmEdit
+                //
+                //
+                //Item(long id = 0L, string cDirectorySchemaName = "User", long parId = 0L, string cXformName = "")
                 //{
                 //    XmlElement argIntanceAppend = null;
                 //    return xFrmEditDirectoryItem(id, cDirectorySchemaName, parId, cXformName, "", ref argIntanceAppend);

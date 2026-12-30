@@ -1042,6 +1042,72 @@
 	<!-- -->
 
 
+	<!-- -->
+	<!-- ========================== CONTROL : PickUser ========================== -->
+	<!-- -->
+	<xsl:template match="input[contains(@class,'pickUser')]" mode="xform_control">
+		<xsl:variable name="ref">
+			<xsl:apply-templates select="." mode="getRefOrBind"/>
+		</xsl:variable>
+		<xsl:variable name="scriptRef">
+			<xsl:apply-templates select="." mode="getRefOrBindForScript"/>
+		</xsl:variable>
+		<div class="pick-user" data-ref="{$scriptRef}">
+			<input type="hidden" name="{$ref}" id="{$ref}" value="{value/node()}" class="pick-user-value"/>
+			<div class="input-group">
+				<span class="input-group-text">
+					<i class="fas fa-user">
+						<xsl:text> </xsl:text>
+					</i>
+				</span>
+				<div class="form-control pick-user-display">
+					<xsl:text> </xsl:text>
+				</div>
+				<button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#pickUserModal-{$scriptRef}">
+					<i class="fas fa-search">
+						<xsl:text> </xsl:text>
+					</i><xsl:text> </xsl:text>Change
+				</button>
+			</div>
+		</div>
+	</xsl:template>
+
+	<xsl:template match="input[contains(@class,'pickUser')]" mode="xform_modal">
+		<xsl:variable name="ref">
+			<xsl:apply-templates select="." mode="getRefOrBindForScript"/>
+		</xsl:variable>
+		<div id="pickUserModal-{$ref}" class="modal fade pickUserModal" tabindex="-1" aria-labelledby="pickUserTitle-{$ref}" aria-hidden="true">
+			<div class="modal-dialog modal-lg modal-dialog-scrollable">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h5 class="modal-title" id="pickUserTitle-{$ref}">
+							<i class="fas fa-users">
+								<xsl:text> </xsl:text>
+							</i><xsl:text> </xsl:text>
+							<xsl:value-of select="label"/>
+						</h5>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+							<xsl:text> </xsl:text>
+						</button>
+					</div>
+					<div class="modal-body">
+						<div class="input-group mb-3">
+							<input type="search" class="form-control pick-user-search" placeholder="Search by name or email address" autocomplete="off"/>
+							<button type="button" class="btn btn-primary pick-user-search-button">
+								<i class="fas fa-search">
+									<xsl:text> </xsl:text>
+								</i><xsl:text> </xsl:text>Search
+							</button>
+						</div>
+						<div class="pick-user-status text-muted mb-2" aria-live="polite">Enter at least 2 characters of a name or email address.</div>
+						<div class="list-group pick-user-results">
+							<xsl:text> </xsl:text>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</xsl:template>
 
 
 	<!-- -->

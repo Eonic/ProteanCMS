@@ -65,7 +65,7 @@ namespace Protean
 
                     // Constants
                     private const string _selectsXPath = "//node()[contains(name(),'select') and contains(@class,'contentLocations')]";
-                    private const string _locationInstanceNodeName = "locatomatic";
+                    private const string _locationInstanceNodeName = "Locations";
                     #endregion
                     #region  Initialisation
                     public xFormContentLocations(long ContentId, ref Cms.xForm Form)
@@ -201,7 +201,7 @@ namespace Protean
 
                                     // Add the instance node - assume that there could be more then one select here.
                                     XmlNode argoNode2 = locations;
-                                    location = addNewTextNode("location", ref argoNode2);
+                                    location = addNewTextNode("Location", ref argoNode2);
                                     locations = (XmlElement)argoNode2;
                                     locationid = "loc_idx_" + _locationCount.ToString();
                                     _locationCount = _locationCount + 1;
@@ -209,7 +209,7 @@ namespace Protean
 
 
                                     // location the bind
-                                    _form.addBind(selectItem.Id, "location[@id='" + locationid + "']", oBindParent: ref bind);
+                                    _form.addBind(selectItem.Id, "Location[@id='" + locationid + "']", oBindParent: ref bind);
 
 
                                     XmlElement proceedingParent = null;
@@ -336,7 +336,7 @@ namespace Protean
                                 // Go through the location binds and deal with them.
                                 // _locationInstanceNodeName
 
-                                foreach (XmlElement location in _form.moXformElmt.SelectNodes("//instance/" + _locationInstanceNodeName + "/location"))
+                                foreach (XmlElement location in _form.moXformElmt.SelectNodes("//instance/" + _locationInstanceNodeName + "/Location"))
                                 {
 
                                     // The inner text will be a comma separated list, we need to add this to the inclusion list.

@@ -4,6 +4,7 @@ using BundleTransformer.Core.Orderers;
 using BundleTransformer.Core.Transformers;
 using Microsoft.Ajax.Utilities;
 using Newtonsoft.Json.Linq;
+using Protean.Handlers;
 using Protean.Tools;
 using SkiaSharp;
 using System;
@@ -2951,6 +2952,16 @@ namespace Protean
                                 using (SqlDataReader oDr = myWeb.moDbHelper.getDataReaderDisposable(sSql))  // Done by nita on 6/7/22
                                 {
                                     oXfrms.addOptionsFromSqlDataReader( SelectElmt, oDr);
+                                }
+                                break;
+                            }
+
+                        case "ContentTypes":
+                            {
+
+                                using (SqlDataReader oDr = myWeb.moDbHelper.getDataReaderDisposable("SELECT cContentSchemaName as name, cContentSchemaName as value FROM tblContent GROUP BY cContentSchemaName ORDER BY cContentSchemaName"))  // Done by nita on 6/7/22
+                                {
+                                    oXfrms.addOptionsFromSqlDataReader(SelectElmt, oDr);
                                 }
                                 break;
                             }

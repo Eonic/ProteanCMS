@@ -56,9 +56,9 @@
 					<input bind="cModuleTitle" class="long">
 						<label>Title or Name</label>
 					</input>
-					<input bind="cContentType" class="long">
+					<select1 bind="cContentType" class="ewQuery required" query="ContentTypes">
 						<label>Content Type</label>
-					</input>
+					</select1>
 					<ewInclude filePath="/ptn/core/modules/genericmodule.xml" xPath="descendant-or-self::group[@id='columns']"/>
 
 				</group>

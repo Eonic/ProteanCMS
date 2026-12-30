@@ -1108,6 +1108,16 @@ namespace Protean
 
                             base.updateInstance(oTempInstance);
 
+                            // Show the current primary page on forms which have a primary location picker
+                            if (base.Instance.SelectSingleNode("Location[@primary='true']") is XmlElement primaryLocation)
+                            {
+                                long primaryPageId = moDbHelper.getPrimaryLocationByArtId(id);
+                                if (primaryPageId > 0L)
+                                {
+                                    primaryLocation.SetAttribute("pgid", primaryPageId.ToString());
+                                }
+                            }
+
                             // Add related content to the instance
                             oCRNode = moPageXML.CreateElement("ContentRelations");
                             moDbHelper.addRelatedContent(ref oCRNode, (int)id, true);
@@ -1229,8 +1239,19 @@ namespace Protean
                             // Additional Processing : Pre Submission 
                             xFrmEditContentSubmissionPreProcessing();
 
+                            string previousUpdateUser = base.Instance.SelectSingleNode("tblContent/nUpdateDirId")?.InnerText ?? "";
+
                             base.updateInstanceFromRequest();
                             base.validate();
+
+                            // The update user is normally stamped with the current user on save, unless an admin has picked a different one
+                            if (myWeb.mbAdminMode
+                                && base.Instance.SelectSingleNode("tblContent/nUpdateDirId") is XmlElement updateUser
+                                && !string.IsNullOrEmpty(updateUser.InnerText)
+                                && updateUser.InnerText != previousUpdateUser)
+                            {
+                                updateUser.SetAttribute("force", "true");
+                            }
 
                           
 

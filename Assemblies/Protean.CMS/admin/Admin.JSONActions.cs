@@ -790,6 +790,112 @@ namespace Protean
                     return result;
                 }
 
+                public string GetUser(ref Protean.rest myApi, ref Newtonsoft.Json.Linq.JObject inputJson)
+                {
+                    try
+                    {
+                        var result = new JObject();
+                        long userId;
+                        if (myApi.mbAdminMode && long.TryParse(Convert.ToString(inputJson?["userId"]), out userId) && userId > 0L)
+                        {
+                            string sSql = "SELECT u.nDirKey, u.cDirName, u.cDirEmail, u.cDirXml, a.nStatus FROM tblDirectory u " +
+                                "LEFT OUTER JOIN tblAudit a ON u.nAuditId = a.nAuditKey " +
+                                "WHERE u.cDirSchema = 'User' AND u.nDirKey = " + userId;
+                            using (var oDr = myWeb.moDbHelper.getDataReaderDisposable(sSql))
+                            {
+                                if (oDr.Read())
+                                {
+                                    result = UserToJson(oDr);
+                                }
+                            }
+                        }
+                        return Newtonsoft.Json.JsonConvert.SerializeObject(result);
+                    }
+                    catch (Exception ex)
+                    {
+                        RaiseOnError(new Tools.Errors.ErrorEventArgs(mcModuleName, "GetUser", ex, ""));
+                        return ex.Message;
+                    }
+                }
+
+                public string SearchUsers(ref Protean.rest myApi, ref Newtonsoft.Json.Linq.JObject inputJson)
+                {
+                    const int maxResults = 25;
+                    try
+                    {
+                        var users = new JArray();
+                        bool truncated = false;
+                        string search = Convert.ToString(inputJson?["search"]).Trim();
+
+                        if (myApi.mbAdminMode && search.Length >= 2)
+                        {
+                            string[] terms = search.Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                            string sSql = "SELECT u.nDirKey, u.cDirName, u.cDirEmail, u.cDirXml, a.nStatus FROM tblDirectory u " +
+                                "LEFT OUTER JOIN tblAudit a ON u.nAuditId = a.nAuditKey " +
+                                "WHERE u.cDirSchema = 'User'";
+                            foreach (string term in terms)
+                            {
+                                string like = term.Replace("[", "[[]").Replace("%", "[%]").Replace("_", "[_]").Replace("'", "''");
+                                sSql += $" AND (u.cDirName LIKE N'%{like}%' OR u.cDirEmail LIKE N'%{like}%' OR u.cDirXml LIKE N'%{like}%')";
+                            }
+                            sSql += " ORDER BY u.cDirName";
+
+                            using (var oDr = myWeb.moDbHelper.getDataReaderDisposable(sSql))
+                            {
+                                while (oDr.Read())
+                                {
+                                    JObject user = UserToJson(oDr);
+                                    // cDirXml LIKE also matches tag names, so check the actual values
+                                    string values = $"{user["username"]} {user["name"]} {user["email"]}";
+                                    if (Array.TrueForAll(terms, t => values.IndexOf(t, StringComparison.OrdinalIgnoreCase) >= 0))
+                                    {
+                                        if (users.Count == maxResults)
+                                        {
+                                            truncated = true;
+                                            break;
+                                        }
+                                        users.Add(user);
+                                    }
+                                }
+                            }
+                        }
+                        return Newtonsoft.Json.JsonConvert.SerializeObject(new JObject(new JProperty("users", users), new JProperty("truncated", truncated)));
+                    }
+                    catch (Exception ex)
+                    {
+                        RaiseOnError(new Tools.Errors.ErrorEventArgs(mcModuleName, "SearchUsers", ex, ""));
+                        return ex.Message;
+                    }
+                }
+
+                private static JObject UserToJson(IDataRecord record)
+                {
+                    string username = Convert.ToString(record["cDirName"]);
+                    string email = Convert.ToString(record["cDirEmail"]);
+                    string name = "";
+                    try
+                    {
+                        var userXml = new XmlDocument();
+                        userXml.LoadXml(Convert.ToString(record["cDirXml"]));
+                        name = $"{userXml.SelectSingleNode("User/FirstName")?.InnerText} {userXml.SelectSingleNode("User/LastName")?.InnerText}".Trim();
+                        if (string.IsNullOrEmpty(email))
+                        {
+                            email = userXml.SelectSingleNode("User/Email")?.InnerText ?? "";
+                        }
+                    }
+                    catch (XmlException)
+                    {
+                        // users with missing or malformed XML are still listed by username
+                    }
+
+                    string status = Convert.ToString(record["nStatus"]);
+                    return new JObject(
+                        new JProperty("id", Convert.ToInt64(record["nDirKey"])),
+                        new JProperty("username", username),
+                        new JProperty("name", name),
+                        new JProperty("email", email),
+                        new JProperty("active", status != "0"));
+                }
 
             }
             #endregion
