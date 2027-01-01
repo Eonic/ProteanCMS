@@ -2128,34 +2128,37 @@
 				</button>
 
 			</div>
-			<div class="modal fade" id="{$ref2}-modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-				<div class="modal-dialog" role="document">
-					<div class="modal-content">
-						<div class="modal-body">
-							<ul id="MenuTree" class="list-group">
-								<xsl:choose>
-									<xsl:when test="$rootpage!=''">
-										<xsl:apply-templates select="/Page/Menu/descendant-or-self::MenuItem[@id=$rootpage]" mode="siteTreePage">
-											<xsl:with-param name="level">1</xsl:with-param>
-											<xsl:with-param name="ref" select="$ref2" />
-											<xsl:with-param name="selectedValue" select="$selectedValue" />
-										</xsl:apply-templates>
-									</xsl:when>
-									<xsl:otherwise>
-										<xsl:apply-templates select="/Page/Menu/MenuItem" mode="siteTreePage">
-											<xsl:with-param name="level">1</xsl:with-param>
-											<xsl:with-param name="ref" select="$ref2" />
-											<xsl:with-param name="selectedValue" select="$selectedValue" />
-										</xsl:apply-templates>
-										<xsl:apply-templates select="/Page/Menu/MenuItem/MenuItem[DisplayName/@siteTemplate='micro']" mode="siteTreePage">
-											<xsl:with-param name="level">1</xsl:with-param>
-											<xsl:with-param name="ref" select="$ref2" />
-											<xsl:with-param name="selectedValue" select="$selectedValue" />
-										</xsl:apply-templates>
-									</xsl:otherwise>
-								</xsl:choose>
-							</ul>
-						</div>
+			
+		</div>
+	</xsl:template>
+	<xsl:template match="select1[@class='siteTree']" mode="xform_control_script">
+		<div class="modal fade" id="{$ref2}-modal" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+			<div class="modal-dialog" role="document">
+				<div class="modal-content">
+					<div class="modal-body">
+						<ul id="MenuTree" class="list-group">
+							<xsl:choose>
+								<xsl:when test="$rootpage!=''">
+									<xsl:apply-templates select="/Page/Menu/descendant-or-self::MenuItem[@id=$rootpage]" mode="siteTreePage">
+										<xsl:with-param name="level">1</xsl:with-param>
+										<xsl:with-param name="ref" select="$ref2" />
+										<xsl:with-param name="selectedValue" select="$selectedValue" />
+									</xsl:apply-templates>
+								</xsl:when>
+								<xsl:otherwise>
+									<xsl:apply-templates select="/Page/Menu/MenuItem" mode="siteTreePage">
+										<xsl:with-param name="level">1</xsl:with-param>
+										<xsl:with-param name="ref" select="$ref2" />
+										<xsl:with-param name="selectedValue" select="$selectedValue" />
+									</xsl:apply-templates>
+									<xsl:apply-templates select="/Page/Menu/MenuItem/MenuItem[DisplayName/@siteTemplate='micro']" mode="siteTreePage">
+										<xsl:with-param name="level">1</xsl:with-param>
+										<xsl:with-param name="ref" select="$ref2" />
+										<xsl:with-param name="selectedValue" select="$selectedValue" />
+									</xsl:apply-templates>
+								</xsl:otherwise>
+							</xsl:choose>
+						</ul>
 					</div>
 				</div>
 			</div>

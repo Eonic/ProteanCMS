@@ -15076,6 +15076,12 @@ namespace Protean
                         }
 
                     }
+
+                    // fix for regions required for TDL
+                    if (strReturn == "EN" | strReturn == "SC" | strReturn == "WA") {
+                        strReturn = "GB";
+                    }
+
                     return strReturn;
                 }
                 catch (Exception)

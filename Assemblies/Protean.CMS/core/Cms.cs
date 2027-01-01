@@ -3349,21 +3349,6 @@ namespace Protean
 
                 GetAjaxXML(sAjaxCmd);
 
-
-                var argaWeb = this;
-                var moAdmin = new Cms.Admin(ref argaWeb);
-                // Dim oAdmin As Admin = New Admin(Me)
-                // Dim oAdmin As Protean.Cms.Admin = New Protean.Cms.Admin(Me)
-                moAdmin.open(moPageXml);
-                if (SessionUserId > 0)
-                {
-                    moAdmin.GetPreviewMenu();
-                }
-
-                moAdmin.Dispose();
-                moAdmin = null;
-
-
                 sProcessInfo = "Transform PageXML using XSLT";
 
                 // make sure each requests gets a new one.
